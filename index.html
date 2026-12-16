@@ -20,6 +20,30 @@
     .hero{grid-template-columns:1fr}.hero>div:first-child{max-width:930px}.project-dialog{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden}.project-dialog[open]{display:grid;grid-template-rows:54px minmax(0,1fr) auto}.project-dialog::backdrop{background:#18251eeF;backdrop-filter:blur(3px)}.dialog-top{justify-content:flex-start;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--paper)}.dialog-kicker{display:none}.dialog-preview{height:auto;min-height:0;background:#fff}.dialog-preview img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff}.dialog-preview .preview-fallback{color:var(--green)}.gallery-thumbs,.dialog-copy{display:none!important}.gallery-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 11px;border-radius:30px;background:#18251e22}.gallery-dots:empty{display:none}.gallery-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#18251e35;cursor:pointer}.gallery-dot[aria-pressed="true"]{width:21px;border-radius:10px;background:var(--green)}.preview-actions{display:flex;justify-content:center;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}.preview-actions .dialog-link{min-width:150px;justify-content:center}
     @media(max-width:760px){.project-dialog[open]{grid-template-rows:48px minmax(0,1fr) auto}.gallery-arrow{width:38px;height:38px}.preview-actions{padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
     .dialog-preview{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;position:relative}.dialog-preview #previewImage{display:none;flex:none;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center}.dialog-preview #previewImage.ready{display:block}.dialog-preview #previewFallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.dialog-preview #previewFallback[hidden]{display:none}.project-preview-open{overflow:hidden}
+    /* Swipeable featured work gallery in the hero */
+    .hero{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:42px;padding-top:76px;padding-bottom:76px}
+    .hero>div:first-child{max-width:unset}.hero h1{font-size:clamp(54px,6.2vw,78px)}
+    .hero-projects{width:100%;max-width:420px;justify-self:end}
+    .hero-feature{display:block;position:relative;width:100%;aspect-ratio:4/4.55;overflow:hidden;border:0;border-radius:3px;padding:0;background:#183328;color:var(--paper);text-align:left;cursor:pointer;isolation:isolate}
+    .hero-feature:before,.hero-feature:after{content:'';position:absolute;z-index:-1;border:1px solid #b2cf8330;border-radius:50%;width:78%;aspect-ratio:1;left:11%;top:6%;pointer-events:none}
+    .hero-feature:after{width:98%;left:1%;top:-4%;border-color:#b2cf831e}
+    .hero-feature-image{position:absolute;inset:0 0 20%;width:100%;height:80%;object-fit:contain;padding:18px 18px 0;transition:transform .35s ease,opacity .2s ease;filter:drop-shadow(0 14px 18px #0002)}
+    .hero-feature:hover .hero-feature-image{transform:scale(1.025)}
+    .hero-feature-shade{position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#10241ddd 78%);pointer-events:none}
+    .hero-feature-overline{position:absolute;top:17px;left:18px;color:var(--lime);font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+    .hero-feature-copy{position:absolute;left:20px;right:20px;bottom:20px;display:grid;gap:5px}
+    .hero-feature-category{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#cfdfaa}
+    .hero-feature-title{font:400 clamp(22px,2.5vw,30px)/1.1 var(--serif);letter-spacing:-.035em;padding-right:28px}
+    .hero-feature-open{position:absolute;right:19px;bottom:23px;font-size:22px;transition:transform .2s ease}
+    .hero-feature:hover .hero-feature-open{transform:translate(3px,-3px)}
+    .hero-gallery-controls{display:flex;align-items:center;justify-content:center;gap:13px;padding-top:13px}
+    .hero-gallery-arrow{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s ease}
+    .hero-gallery-arrow:hover{background:var(--lime)}
+    .hero-gallery-dots{display:flex;align-items:center;gap:7px}
+    .hero-gallery-dot{width:8px;height:8px;padding:0;border:0;border-radius:10px;background:#18251e35;cursor:pointer;transition:all .2s ease}
+    .hero-gallery-dot[aria-pressed="true"]{width:20px;background:var(--green)}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:34px;padding:65px 0}.hero h1{font-size:clamp(54px,11vw,68px)}.hero-projects{max-width:390px;justify-self:center}.hero-feature{aspect-ratio:4/4.1}}
+    @media(prefers-reduced-motion:reduce){.hero-feature-image{transition:none}}
   </style>
 </head>
 <body>
@@ -30,6 +54,16 @@
   <main id="top">
     <section class="wrap hero">
       <div><div class="eyebrow">Electronics &amp; Telecommunications</div><h1>Building<br><em>things that move.</em></h1><p class="intro">I’m Deepak, an engineering student exploring embedded systems, IoT, robotics, and automotive instrumentation. I like bringing sensors, microcontrollers, and practical ideas together into working prototypes.</p><div class="actions"><a class="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="button" href="https://github.com/DeepakChavan16">GitHub profile ↗</a></div></div>
+      <div class="hero-projects" aria-label="Featured project gallery">
+        <button class="hero-feature" id="heroFeature" type="button" aria-label="Open featured project">
+          <img class="hero-feature-image" id="heroProjectImage" src="spider-robot-front.png" alt="Front view of the four-legged spider robot">
+          <span class="hero-feature-shade" aria-hidden="true"></span>
+          <span class="hero-feature-overline" id="heroProjectOverline">Featured project · 1 / 6</span>
+          <span class="hero-feature-copy"><span class="hero-feature-category" id="heroProjectCategory">Robotics</span><span class="hero-feature-title" id="heroProjectTitle">Four-Legged Spider Robot</span></span>
+          <span class="hero-feature-open" aria-hidden="true">↗</span>
+        </button>
+        <div class="hero-gallery-controls"><button class="hero-gallery-arrow" id="heroPrevious" type="button" aria-label="Previous featured project">‹</button><div class="hero-gallery-dots" id="heroGalleryDots" aria-label="Choose featured project"></div><button class="hero-gallery-arrow" id="heroNext" type="button" aria-label="Next featured project">›</button></div>
+      </div>
     </section>
     <section class="section" id="work"><div class="wrap reveal"><div class="section-head"><div><div class="eyebrow">Selected engineering projects</div><h2>Ideas in motion.</h2></div><p class="section-note">From robots and live telemetry to interactive dashboards and circuit design.</p></div><div class="project-tools"><div class="filters" role="group" aria-label="Filter projects"><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work</button><button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">Embedded</button><button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data</button><button class="filter-btn" type="button" data-filter="design" aria-pressed="false">Design</button></div><span class="project-count" aria-live="polite">6 projects</span></div>
       <div class="projects">
@@ -48,6 +82,68 @@
   <footer class="footer"><div class="wrap footer-row"><span>© 2026 Deepak Chavan</span><div class="footer-links"><a href="https://linkedin.com/in/deepak-chavan01">LinkedIn ↗</a><a href="https://github.com/DeepakChavan16">GitHub ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
   <script>
     const cards = [...document.querySelectorAll('.project')];
+    const heroFeature = document.querySelector('#heroFeature');
+    const heroProjectImage = document.querySelector('#heroProjectImage');
+    const heroProjectOverline = document.querySelector('#heroProjectOverline');
+    const heroProjectCategory = document.querySelector('#heroProjectCategory');
+    const heroProjectTitle = document.querySelector('#heroProjectTitle');
+    const heroGalleryDots = document.querySelector('#heroGalleryDots');
+    const heroProjects = cards.map(card => ({
+      card,
+      title: card.dataset.title,
+      category: card.querySelector('.project-type')?.textContent.trim() || 'Project',
+      image: card.querySelector('.project-thumb')?.getAttribute('src') || '',
+      alt: card.querySelector('.project-thumb')?.getAttribute('alt') || card.dataset.title
+    }));
+    let heroProjectIndex = 0;
+    let heroPointerStart = null;
+    let heroDragged = false;
+    function showHeroProject(index) {
+      if (!heroProjects.length) return;
+      heroProjectIndex = (index + heroProjects.length) % heroProjects.length;
+      const item = heroProjects[heroProjectIndex];
+      heroProjectImage.style.opacity = '0';
+      const loadNewHeroImage = () => {
+        heroProjectImage.src = item.image;
+        heroProjectImage.alt = item.alt;
+        heroProjectImage.onload = () => { heroProjectImage.style.opacity = '1'; };
+        heroProjectImage.onerror = () => { heroProjectImage.style.opacity = '1'; };
+      };
+      if (heroProjectImage.getAttribute('src') === item.image) heroProjectImage.style.opacity = '1';
+      else loadNewHeroImage();
+      heroProjectOverline.textContent = `Featured project · ${heroProjectIndex + 1} / ${heroProjects.length}`;
+      heroProjectCategory.textContent = item.category;
+      heroProjectTitle.textContent = item.title;
+      heroFeature.setAttribute('aria-label', `Open ${item.title} project preview`);
+      [...heroGalleryDots.children].forEach((dot, dotIndex) => dot.setAttribute('aria-pressed', String(dotIndex === heroProjectIndex)));
+    }
+    heroGalleryDots.replaceChildren(...heroProjects.map((item, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero-gallery-dot';
+      dot.setAttribute('aria-label', `Show ${item.title}`);
+      dot.setAttribute('aria-pressed', 'false');
+      dot.addEventListener('click', () => showHeroProject(index));
+      return dot;
+    }));
+    document.querySelector('#heroPrevious').addEventListener('click', () => showHeroProject(heroProjectIndex - 1));
+    document.querySelector('#heroNext').addEventListener('click', () => showHeroProject(heroProjectIndex + 1));
+    heroFeature.addEventListener('click', () => {
+      if (heroDragged) { heroDragged = false; return; }
+      heroProjects[heroProjectIndex]?.card.click();
+    });
+    heroFeature.addEventListener('pointerdown', event => { heroPointerStart = event.clientX; });
+    heroFeature.addEventListener('pointerup', event => {
+      if (heroPointerStart === null) return;
+      const delta = event.clientX - heroPointerStart;
+      if (Math.abs(delta) > 45) {
+        heroDragged = true;
+        showHeroProject(heroProjectIndex + (delta < 0 ? 1 : -1));
+      }
+      heroPointerStart = null;
+    });
+    heroFeature.addEventListener('pointercancel', () => { heroPointerStart = null; });
+    showHeroProject(0);
     const filterButtons = [...document.querySelectorAll('.filter-btn')];
     const projectCount = document.querySelector('.project-count');
     filterButtons.forEach(button => button.addEventListener('click', () => {
